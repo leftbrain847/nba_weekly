@@ -1,0 +1,16 @@
+{
+  "seconds": 7,
+  "selector": "#app",
+  "steps": [
+    { "wait": 300 },
+    { "start": true },
+    { "tap": ".spot-0" },
+    { "wait": 900 },
+    { "tap": ".players li:nth-child(2) button" },
+    { "wait": 700 },
+    { "tap": ".spot-4" },
+    { "wait": 900 },
+    { "tap": ".players li:nth-child(3) button" },
+    { "wait": 900 }
+  ]
+}

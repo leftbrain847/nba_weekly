@@ -1,0 +1,41 @@
+{
+  "$comment": "This app's depth spec, scored 0-3 per pillar against platform/depth.config.json. Fill in a plan for every pillar, even ones day one doesn't build. `npm run depth` prints the score and any warnings.",
+  "pillars": {
+    "mastery": {
+      "score": 2,
+      "plan": "Prices are only season averages, so reading schedule, form and absences beats the bots; hindsight lineup shows what was possible."
+    },
+    "open_loop": {
+      "score": 2,
+      "plan": "A draft always waits for Sunday, then a scored week stays open for seven days."
+    },
+    "progression": {
+      "score": 1,
+      "plan": "Season totals against the house now; next: tiers, a season champion and playoffs weeks."
+    },
+    "ownership": {
+      "score": 1,
+      "plan": "Your season record; next: a keeper who stays at the price you first paid."
+    },
+    "consequence": {
+      "score": 3,
+      "plan": "One Sunday choice pays out over seven days of real games, with no swaps."
+    },
+    "runway": {
+      "score": 3,
+      "plan": "A 25-week NBA season, plus every finished week as a replay."
+    },
+    "habit": {
+      "score": 2,
+      "plan": "Weekly deadline and nightly score changes; no streak punishment."
+    },
+    "stories": {
+      "score": 2,
+      "plan": "Hot hands, late scratches and near misses come from real games."
+    },
+    "social": {
+      "score": 2,
+      "plan": "Leagues by code now; next: a public leaderboard and server-locked entries."
+    }
+  }
+}

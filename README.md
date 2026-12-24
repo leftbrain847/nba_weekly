@@ -1,31 +1,31 @@
-# PROJECT_NAME
+# NBA Weekly Fantasy
 
-One line: what this does and who it's for.
+Weekly fantasy basketball. Pick two guards, two forwards and a center under a salary cap, submit by Sunday at midnight Eastern, and score every game they play Monday to Sunday.
 
 ## Run
-```
-# exact commands from a clean clone
+```sh
+npm ci
+npm run dev
 ```
 
 ## Test
-```
-# exact test command (CI runs the same thing)
+```sh
+npm run typecheck && npm test && npm run build && npm run build:demo
 ```
 
 ## Deployed
-- Live: (link)
-- Day snapshot: `YYYY-MM-DD - Project` (frozen; never edited)
-- Living version: `live/Project.html` (updated by every later change)
+- Day snapshot: `snapshots/2026-12-24 - NBA Weekly Fantasy.html` (frozen; never edited)
+- Living version: `live/NBA Weekly Fantasy.html` (every later change runs `npm run live`)
 
-## Ship a sprint day
-Set `project` in `sprint.config.json`, then freeze the day's page:
+## Data
+`src/data/season.json` comes from [hoopR-nba-data](https://github.com/sportsdataverse/hoopR-nba-data) by the SportsDataverse (CC BY 4.0, originally ESPN box scores), trimmed to the stats the game uses. To rebuild it:
+```sh
+pip install pandas pyarrow
+python tools/build_data.py <path to a hoopR-nba-data checkout>
 ```
-node scripts/snapshot.mjs <page.html>            # private
-node scripts/snapshot.mjs <page.html> --public   # opts in to the public sprint site
-```
-Commit `snapshots/` and merge the PR to `main` the same day, before midnight ET: the index's nightly refresh reads only `main`, so a snapshot left in an open PR is a lost day. Then prove it landed from an index_engine checkout: `python tools/check_day.py OWNER/REPO --project "Project" --public` must say `OK`. Public pages still have to pass the refresh's UAT and secret scan.
+This feed is for the free version. A paid version needs a licensed feed: write another builder that emits the same file.
 
-After the day, changes refresh the living version instead (never a new snapshot):
-```
-node scripts/snapshot.mjs <page.html> --live    # live/<Project>.html; the homepage tile opens it
-```
+Not affiliated with or endorsed by the NBA, its teams or its players. No player photos or team logos are used.
+
+## Layout
+Built on [app_builder](https://github.com/leftbrain847/app_builder), in a repo made from sprint_template. Rules and every tunable number are in `src/app.ts` (`DEFAULT_RULES`), screens in `src/client/`, decisions in `docs/decisions/`.

@@ -1,0 +1,5 @@
+{
+  "appId": "com.example.apps.nba_weekly",
+  "appName": "NBA Weekly Fantasy",
+  "webDir": "dist/play"
+}
