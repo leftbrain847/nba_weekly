@@ -64,7 +64,7 @@ describe('lineups', () => {
     expect(lineupScore(R, season, bestLineup(R, pool, (c) => value(c.id)), week)).toBeCloseTo(best, 5);
   });
   it('every house bot fields a legal lineup every finished week, and never beats the perfect one', () => {
-    for (let w = R.firstWeek; weekDone(season, w); w++) {
+    for (let w = R.firstWeek; w <= lastWeek(season) && weekDone(season, w); w++) {
       const all = weekCards(R, season, w);
       const perfect = lineupScore(R, season, bestLineup(R, all, (c) => playerScore(R, season, c.id, w).total), w);
       for (const h of HOUSE) {

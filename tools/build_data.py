@@ -25,6 +25,8 @@ FILES = {
 }
 # A rebuild may not lose more than this share of the box lines already published: that means a broken feed.
 MAX_LOSS = 0.02
+# A finished game still without a box score after this many days is holding every later day back: say so in the run.
+LATE_DAYS = 2
 CALLED_OFF = ['STATUS_POSTPONED', 'STATUS_CANCELED']
 STATS = ['points', 'rebounds', 'assists', 'steals', 'blocks', 'turnovers']
 
@@ -63,6 +65,10 @@ def main(src: Path) -> None:
     have_box = set(box.game_id)
     pending = [d for d, g, done in zip(games.game_date, games.game_id, games.status_type_completed) if not (done and g in have_box)]
     through = (min(pending) - timedelta(days=1)) if pending else max(games.game_date)
+
+    for d, h, a, g, done in zip(games.game_date, games.home_abbreviation, games.away_abbreviation, games.game_id, games.status_type_completed):
+        if done and g not in have_box and (max(box.game_date) - d).days > LATE_DAYS:
+            print(f'::warning::{code(a)} at {code(h)} on {d} has no box score, so nothing after {through} can be scored')
 
     teams = {}
     for side in ('home', 'away'):
