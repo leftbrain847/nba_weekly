@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { app, bestLineup, DEFAULT_RULES as R, entryError, HOUSE, lineupError, lineupScore, linePoints, parseEntry, playerScore, pricedNow, season, weekCards, weekDone, type Line, type Player, type Season } from '../src/app';
+import { app, bestLineup, DEFAULT_RULES as R, entryError, HOUSE, lastWeek, lineupError, lineupScore, linePoints, parseEntry, playerScore, pricedNow, season, weekCards, weekDone, type Line, type Player, type Season } from '../src/app';
 import { phaseOf, today, weekWords } from '../src/client/calendar';
 import { entryCode, leagueCode, mergeEntries, readCode } from '../src/client/codes';
 
@@ -64,7 +64,7 @@ describe('lineups', () => {
     expect(lineupScore(R, season, bestLineup(R, pool, (c) => value(c.id)), week)).toBeCloseTo(best, 5);
   });
   it('every house bot fields a legal lineup every finished week, and never beats the perfect one', () => {
-    for (let w = R.firstWeek; weekDone(season, w); w++) {
+    for (let w = R.firstWeek; w <= lastWeek(season) && weekDone(season, w); w++) {
       const all = weekCards(R, season, w);
       const perfect = lineupScore(R, season, bestLineup(R, all, (c) => playerScore(R, season, c.id, w).total), w);
       for (const h of HOUSE) {
@@ -81,7 +81,10 @@ describe('lineups', () => {
     if ('error' in out) throw new Error(out.error);
     expect(solo.score(out.run)).toBe(lineupScore(R, season, good, week));
     expect(solo.apply(R, out.run, seg)).toHaveProperty('error');
-    expect(solo.apply(R, solo.start(R, 1), { week: 20, ids: good, priced: 138 })).toHaveProperty('error');
+    // The season file grows every night, so look for a week that isn't finished yet; after the last one there is none.
+    for (let w = R.firstWeek; w <= lastWeek(season); w++) {
+      if (!weekDone(season, w)) { expect(solo.apply(R, solo.start(R, 1), { week: w, ids: good, priced: w * 7 - 2 })).toEqual({ error: 'that week is not finished' }); break; }
+    }
   });
   it('rejects malformed entries', () => {
     for (const bad of [null, [], { week }, { week, ids: good }, { week: 1.5, ids: good, priced }, { week, ids: [1, 2], priced }, { week, ids: ['1', 2, 3, 4, 5], priced }, { week, ids: good, priced, extra: 1 }]) expect(parseEntry(bad)).toBeNull();
